@@ -1,48 +1,75 @@
 package com.phonebook;
 
-import java.util.Scanner;
-
+import com.phonebook.models.Contact;
 import com.phonebook.services.PhonebookService;
+import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) {
-        PhonebookService pb = new PhonebookService();
         Scanner sc = new Scanner(System.in);
+        PhonebookService pb = new PhonebookService(); // instantiate PhoneboookService
+        pb.loadFromCSV("contacts.csv"); // call load method
 
-        // Create a menu
-        System.out.println("""
-                [1] Add
-                [2] Search
-                [3] Remove
-                [4] Display All
-                [5] Save to CSV
-                [0] Exit
-                """);
-        System.out.print("Choice: ");
-        int choice = sc.nextInt();
+        while (true) {
+            // Create a menu
+            System.out.println("""
+                    1. Add
+                    2. Search
+                    3. Remove
+                    4. Display All
+                    5. Save to CSV
+                    0. Exit
+                    """);
+            System.out.print("Choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
 
-        // Cases
-        switch (choice) {
-            case 1:
-
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            case 4:
-                break;
-            case 5:
-                break;
-            case 0:
-                System.out.println("Program ends....");
-                System.exit(0);
-                break;
-            default:
-                System.out.println("Invalid choice! Choose from 1 to 5.\n");
-                break;
+            // Cases
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter your name: ");
+                    String name = sc.nextLine();
+                    System.out.print("Enter phone number: ");
+                    String phone = sc.nextLine();
+                    System.out.print("Enter email: ");
+                    String email = sc.nextLine();
+                    Contact c = new Contact(name, phone, email);
+                    pb.addContact(c);
+                    System.out.println("Contact succesfully added!");
+                    break;
+                case 2:
+                    System.out.print("Enter name to search: ");
+                    String searchName = sc.nextLine();
+                    boolean found = pb.searchContact(searchName);
+                    if(found){
+                        System.out.println("The contact exist.\n");
+                    }
+                    break;
+                case 3:
+                    System.out.println("Enter name to rmeove: ");
+                    String removeName = sc.nextLine();
+                    pb.removeContact(removeName);
+                    System.out.println("Contact removed.\n");
+                    break;
+                case 4:
+                    if(contacts.isEmpty()){
+                        System.out.println();
+                    }
+                    break;
+                case 5:
+                        pb.saveToCSV("contacts.csv");
+                    System.out.println("Contacts saved.\n");
+                    break;
+                case 0:
+                    System.out.println("Program ends....");
+                    saveToCSV(pb);
+                    System.exit(0);
+                    break;
+                default:
+                    System.out.println("Invalid choice! Choose from 1 to 5.\n");
+                    break;
+            }
         }
-
-        //
+        
     }
 }

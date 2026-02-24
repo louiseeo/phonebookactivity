@@ -1,6 +1,8 @@
 package com.phonebook.services;
 
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
@@ -12,24 +14,50 @@ public class PhonebookService {
     private Map<String, Contact> contacts = new HashMap<>();
 
     public void addContact(Contact c) {
-        contacts.put(c.getPhoneNumber(), c);
+        contacts.put(c.getName(), c);
     }
 
-    public void searchContact(String name) {
-        contacts.containsKey(name);
+    public boolean searchContact(String name) {
+        if(contacts.containsKey(name)){
+            return true;
+        } else {
+            System.out.println("Contact not found!\n");
+            return false;
+        }
     }
 
     public void removeContact(String name) {
         contacts.remove(name);
     }
 
+    // Save all the contacts to CSV
     public void saveToCSV(String filename) {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(filename))) {
+            bw.write("Name,PhoneNumber,Email\n");
             for (Contact c : contacts.values()) {
-                // bw.write(contacts.toCsvString());
+                bw.write(c.toCsvString());
                 bw.newLine();
             }
         } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Method for reading CSV file
+    public void loadFromCSV(String filename) {
+        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] cols = line.split(",");
+                if (cols.length == 3){
+                    String name = cols[0];
+                    String phoneNumber = cols[1];
+                    String email = cols[2];
+                    Contact c = new Contact(name, phoneNumber, email);
+                    contacts.put(name,c);
+                }
+            }
+        } catch (IOException e){
             e.printStackTrace();
         }
     }

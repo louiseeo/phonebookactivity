@@ -22,7 +22,7 @@ public class Contact {
         return phoneNumber;
     }
 
-    public String email(){
+    public String getEmail(){
         return email;
     }
 
@@ -39,6 +39,7 @@ public class Contact {
         this.email = email;
     }
 
+    // Method that returns string for csv
     public String toCsvString(){
         return name + "," + phoneNumber + "," + email;
     }
