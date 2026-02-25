@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -60,5 +61,10 @@ public class PhonebookService {
         } catch (IOException e){
             e.printStackTrace();
         }
+    }
+
+    // Method for displaying contacts
+    public Collection<Contact> displayAllContacts(){
+        return contacts.values();
     }
 }

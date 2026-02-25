@@ -35,7 +35,7 @@ public class App {
                     String email = sc.nextLine();
                     Contact c = new Contact(name, phone, email);
                     pb.addContact(c);
-                    System.out.println("Contact succesfully added!");
+                    System.out.println("Contact succesfully added!\n");
                     break;
                 case 2:
                     System.out.print("Enter name to search: ");
@@ -46,23 +46,29 @@ public class App {
                     }
                     break;
                 case 3:
-                    System.out.println("Enter name to rmeove: ");
+                    System.out.println("Enter name to remove: ");
                     String removeName = sc.nextLine();
                     pb.removeContact(removeName);
-                    System.out.println("Contact removed.\n");
+                    System.out.println("Contact removed!\n");
                     break;
                 case 4:
-                    if(contacts.isEmpty()){
-                        System.out.println();
-                    }
+                     if (pb.displayAllContacts().isEmpty()){
+            System.out.println("No contact saved...");
+            return;
+        }
+
+        for (Contact ct : pb.displayAllContacts()){
+            System.out.println("Name: " + ct.getName() + "," + "Phone number: " + ct.getPhoneNumber() + "," + "Email: " + ct.getEmail());
+        }
+        
                     break;
                 case 5:
-                        pb.saveToCSV("contacts.csv");
-                    System.out.println("Contacts saved.\n");
+                    pb.saveToCSV("contacts.csv");
+                    System.out.println("Contacts saved!\n");
                     break;
                 case 0:
                     System.out.println("Program ends....");
-                    saveToCSV(pb);
+                    pb.saveToCSV("contacts.csv");
                     System.exit(0);
                     break;
                 default:
