@@ -41,26 +41,29 @@ public class App {
                     System.out.print("Enter name to search: ");
                     String searchName = sc.nextLine();
                     boolean found = pb.searchContact(searchName);
-                    if(found){
+                    if (found) {
                         System.out.println("The contact exist.\n");
                     }
                     break;
                 case 3:
-                    System.out.println("Enter name to remove: ");
+                    System.out.print("Enter name to remove: ");
                     String removeName = sc.nextLine();
-                    pb.removeContact(removeName);
-                    System.out.println("Contact removed!\n");
+                    if (pb.searchContact(removeName)) {
+                        System.out.println("Contact removed!\n");
+                        pb.removeContact(removeName);
+                    } else{
+                        System.out.println("Contact does not exist!\n");
+                    }
                     break;
                 case 4:
-                     if (pb.displayAllContacts().isEmpty()){
-            System.out.println("No contact saved...");
-            return;
-        }
+                    if (pb.displayAllContacts().isEmpty()) {
+                        System.out.println("No contact saved...");
+                        return;
+                    }
 
-        for (Contact ct : pb.displayAllContacts()){
-            System.out.println("Name: " + ct.getName() + "," + "Phone number: " + ct.getPhoneNumber() + "," + "Email: " + ct.getEmail());
-        }
-        
+                    for (Contact ct : pb.displayAllContacts()) {
+                        System.out.println(ct.getName() + "," + ct.getPhoneNumber() + "," + ct.getEmail());
+                    }
                     break;
                 case 5:
                     pb.saveToCSV("contacts.csv");
@@ -76,6 +79,6 @@ public class App {
                     break;
             }
         }
-        
+
     }
 }
