@@ -13,6 +13,7 @@ public class App {
         while (true) {
             // Create a menu
             System.out.println("""
+                    Welcome to Phonebook Menu!
                     1. Add
                     2. Search
                     3. Remove
@@ -35,7 +36,7 @@ public class App {
                     String email = sc.nextLine();
                     Contact c = new Contact(name, phone, email);
                     pb.addContact(c);
-                    System.out.println("Contact succesfully added!\n");
+                    System.out.println("Contact successfully added!\n");
                     break;
                 case 2:
                     System.out.print("Enter name to search: ");
@@ -43,6 +44,8 @@ public class App {
                     boolean found = pb.searchContact(searchName);
                     if (found) {
                         System.out.println("The contact exist.\n");
+                    } else {
+                        System.out.println("Contact not found\n");
                     }
                     break;
                 case 3:
@@ -51,18 +54,19 @@ public class App {
                     if (pb.searchContact(removeName)) {
                         System.out.println("Contact removed!\n");
                         pb.removeContact(removeName);
-                    } else{
-                        System.out.println("Contact does not exist!\n");
+                    } else {
+                        System.out.println("Contact not found!\n");
                     }
                     break;
                 case 4:
                     if (pb.displayAllContacts().isEmpty()) {
-                        System.out.println("No contact saved...");
-                        return;
-                    }
-
-                    for (Contact ct : pb.displayAllContacts()) {
-                        System.out.println(ct.getName() + "," + ct.getPhoneNumber() + "," + ct.getEmail());
+                        System.out.println("No contact saved...\n");
+                    } else {
+                        System.out.println("Name,PhoneNumber,Email");
+                        for (Contact ct : pb.displayAllContacts()) {
+                            System.out.println(ct.getName() + "," + ct.getPhoneNumber() + "," + ct.getEmail());
+                        }
+                        System.out.println(); // print an extra line
                     }
                     break;
                 case 5:

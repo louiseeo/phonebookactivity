@@ -7,41 +7,41 @@ public class Contact {
     private String email;
 
     // Parameterized constructor
-    public Contact(String name, String phoneNumber, String email){
+    public Contact(String name, String phoneNumber, String email) {
         this.name = name;
         this.phoneNumber = phoneNumber;
         this.email = email;
     }
 
     // Getters
-    public String getName(){
+    public String getName() {
         return name;
     }
 
-    public String getPhoneNumber(){
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 
-    public String getEmail(){
+    public String getEmail() {
         return email;
     }
 
     // Setters
-    public void setName(String name){
+    public void setName(String name) {
         this.name = name;
     }
 
-    public void setPhoneNumber(String phoneNumber){
+    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 
-    public void setEmail(String email){
+    public void setEmail(String email) {
         this.email = email;
     }
 
     // Method that returns string for csv
-    public String toCsvString(){
+    public String toCsvString() {
         return name + "," + phoneNumber + "," + email;
     }
-    
+
 }

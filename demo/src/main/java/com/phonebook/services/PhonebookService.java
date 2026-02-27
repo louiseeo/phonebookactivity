@@ -14,17 +14,13 @@ import com.phonebook.models.Contact;
 public class PhonebookService {
     private Map<String, Contact> contacts = new HashMap<>();
 
+    // Method to add contact to hashmap
     public void addContact(Contact c) {
         contacts.put(c.getName(), c);
     }
 
     public boolean searchContact(String name) {
-        if(contacts.containsKey(name)){
-            return true;
-        } else {
-            System.out.println("Contact not found!\n");
-            return false;
-        }
+        return contacts.containsKey(name);
     }
 
     public void removeContact(String name) {
@@ -48,23 +44,28 @@ public class PhonebookService {
     public void loadFromCSV(String filename) {
         try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
             String line;
+            boolean firstLine = true;
             while ((line = br.readLine()) != null) {
+                if (firstLine) {
+                    firstLine = false;
+                    continue;
+                }
                 String[] cols = line.split(",");
-                if (cols.length == 3){
+                if (cols.length == 3) {
                     String name = cols[0];
                     String phoneNumber = cols[1];
                     String email = cols[2];
                     Contact c = new Contact(name, phoneNumber, email);
-                    contacts.put(name,c);
+                    contacts.put(name, c);
                 }
             }
-        } catch (IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     // Method for displaying contacts
-    public Collection<Contact> displayAllContacts(){
+    public Collection<Contact> displayAllContacts() {
         return contacts.values();
     }
 }
