@@ -1,0 +1,23 @@
+[
+  {
+    "baseSalary": 800000.0,
+    "bonus": 1000000.0,
+    "name": "Louise Nicole Madiraga",
+    "employeeId": "12456",
+    "type": "SALARIED"
+  },
+  {
+    "hoursWorked": 1213,
+    "hourlyRate": 12.0,
+    "name": "Levious Fanning",
+    "employeeId": "12311",
+    "type": "HOURLY"
+  },
+  {
+    "hoursWorked": 123,
+    "hourlyRate": 123.0,
+    "name": "qwe",
+    "employeeId": "213",
+    "type": "HOURLY"
+  }
+]
